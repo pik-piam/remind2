@@ -1,4 +1,4 @@
-ValidationKey: '43610700'
+ValidationKey: '43677689'
 AcceptedWarnings:
 - .*following variables are expected in the piamInterfaces.*
 - Summation checks have revealed some gaps.*
@@ -8,7 +8,9 @@ AcceptedWarnings:
 - .*qpdf.* is needed for checks on size reduction of PDFs
 - Warning: package .* was built under R version
 - range error
-AcceptedNotes: Imports includes .* non-default packages.
+AcceptedNotes:
+- Imports includes .* non-default packages.
+- Unknown package .remulator. in Rd xrefs
 AutocreateReadme: yes
 allowLinterWarnings: yes
 enforceVersionUpdate: yes

@@ -63,6 +63,8 @@ pCapVariables <- tribble(
   "UE|Buildings|Heating|Solids", "GJ/yr/pCap", 1e9,
   "UE|Buildings|Heating", "GJ/yr/pCap", 1e9,
   "ES|Buildings|Floor Space", "m2/pCap", 1e9,
+  "ES|Buildings|Residential|Floor Space", "m2/pCap", 1e9,
+  "ES|Buildings|Commercial|Floor Space", "m2/pCap", 1e9,
   "ES|Transport|Pass", "k pkm/yr/pCap", 1e6, # use kilo-passenger-kilometer to prevent too large numbers in the plots
   "ES|Transport|Pass|Short-Medium distance", "k pkm/yr/pCap", 1e6, # use kilo-passenger-kilometer to prevent too large numbers in the plots
   "ES|Transport|Pass|Aviation", "k pkm/yr/pCap", 1e6,
