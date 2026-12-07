@@ -49,7 +49,7 @@ reportMacroEconomy <- function(gdx,
 
   damageFactor <- setNames(
     gdx2::readGDX(gdx,
-      name = c("vm_damageFactor", "vm_damage"), select = list("_field" = "level"),
+      name = c("vm_damageFactorAdapt", "vm_damageFactor", "vm_damage"), select = list("_field" = "level"),
       format = "first_found"
     ),
     "Damage factor (1)"
