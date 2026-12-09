@@ -614,8 +614,10 @@ reportInvestments <- function(gdx,
   te_biochar <- dplyr::filter(en2en, .data$en_out == "sebiochar")$te
   tmp <- mbind(tmp, setNames(dimSums(inv[, , te_biochar]), "Investment|Energy Supply|+|Biochar (billion US$2017/yr)"))
 
-  # Investments into DAC
-  tmp <- mbind(tmp, setNames(dimSums(inv[, , "dac"]), "Investment|Energy Supply|+|DAC (billion US$2017/yr)"))
+  if ("dac" %in% getItems(inv, dim = "all_te")) {
+    # Investments into DAC
+    tmp <- mbind(tmp, setNames(dimSums(inv[, , "dac"]), "Investment|Energy Supply|+|DAC (billion US$2017/yr)"))
+  }
 
   if ("ccsinje" %in% getItems(inv, dim = "all_te")) {
     # Investments into CCS Trans and Stor (Onshore)
