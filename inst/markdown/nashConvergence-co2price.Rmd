@@ -66,8 +66,10 @@ emptyPlot <- function(var, df = NULL) {
 }
 
 # only an iteration dimension -> static line/point over iterations
+# var may be a vector c(new, old) of symbol names, see mip::getPlotData
 plotOverIterations <- function(var, gdx = params$gdx) {
   df <- mip::getPlotData(var, gdx)
+  var <- var[1]
 
   if (nrow(df) == 0) return(emptyPlot(var, df))
 
@@ -225,7 +227,7 @@ iteration. Advancing the slider, the curve should stop shifting once the budget 
 plotOverPeriodBySlider("p45_taxCO2eq_anchor_iter")
 ```
 
-### o45_taxCO2eq_anchor_iterDiff_Itr
+### o45_taxCO2eq_anchor_iterDiff_iter
 
 track pm_taxCO2eq_anchor_iterationdiff in 2100 over iterations
 
@@ -234,7 +236,7 @@ iteration. It should decay toward 0 — a flat non-zero or oscillating line mean
 price is not settling.*
 
 ```{r}
-plotOverIterations("o45_taxCO2eq_anchor_iterDiff_Itr")
+plotOverIterations(c("o45_taxCO2eq_anchor_iterDiff_iter", "o45_taxCO2eq_anchor_iterDiff_Itr"))
 ```
 
 ### p45_taxCO2eq_anchor_iterationdiff_tmp
@@ -276,7 +278,7 @@ stabilises.*
 plotOverIterations("o45_totCO2emi_peakBudgYr")
 ```
 
-### o45_peakBudgYr_Itr
+### o45_peakBudgYr_iter
 
 Year in which the CO2 budget is supposed to peak. Is changed in iterative_target_adjust = 9
 
@@ -284,7 +286,7 @@ Year in which the CO2 budget is supposed to peak. Is changed in iterative_target
 the algorithm tries to damp (see Flip-flop tracking below).*
 
 ```{r}
-plotOverIterations("o45_peakBudgYr_Itr")
+plotOverIterations(c("o45_peakBudgYr_iter", "o45_peakBudgYr_Itr"))
 ```
 
 ### o45_totCO2emi_allYrs
